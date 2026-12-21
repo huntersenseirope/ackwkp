@@ -1,0 +1,20 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "darkbio-crypto-wasm"
+version = "0.21.9"
+edition = "2024"
+license = "BSD-3-Clause"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+darkbio-crypto = { version = "0.21.7", features = ["rand", "hkdf", "argon2", "cose", "cwt"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+zeroize = "1.9"
+
+[profile.release]
+opt-level = "s"
+lto = true
